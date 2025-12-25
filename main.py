@@ -1,4 +1,4 @@
-# main.py - Flet Mobil Uygulama
+# main.py - Flet Mobil Uygulama (Güncel Versiyon)
 
 import flet as ft
 
@@ -12,6 +12,10 @@ def main(page: ft.Page):
     
     # Sayaç değişkeni
     counter = ft.Text("0", size=100, weight=ft.FontWeight.BOLD)
+    
+    # Animasyonlu sayaç
+    def animate_counter():
+        counter.animate_scale = ft.Animation(200, ft.AnimationCurve.EASE_IN_OUT)
     
     # Buton fonksiyonları
     def increment(e):
@@ -36,7 +40,7 @@ def main(page: ft.Page):
                 ft.Divider(height=30),
                 ft.Row(
                     [
-                        ft.ElevatedButton(
+                        ft.Button(
                             "➖",
                             on_click=decrement,
                             bgcolor=ft.Colors.RED_400,
@@ -44,7 +48,7 @@ def main(page: ft.Page):
                             width=80,
                             height=50
                         ),
-                        ft.ElevatedButton(
+                        ft.Button(
                             "Sıfırla",
                             on_click=reset,
                             bgcolor=ft.Colors.GREY_700,
@@ -52,7 +56,7 @@ def main(page: ft.Page):
                             width=100,
                             height=50
                         ),
-                        ft.ElevatedButton(
+                        ft.Button(
                             "➕",
                             on_click=increment,
                             bgcolor=ft.Colors.GREEN_400,
@@ -72,5 +76,5 @@ def main(page: ft.Page):
         )
     )
 
-# Uygulama başlat
-ft.app(target=main)
+# Uygulama başlat (güncel metod)
+ft.run(target=main)

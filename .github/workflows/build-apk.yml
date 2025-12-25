@@ -33,26 +33,25 @@ jobs:
           channel: 'stable'
 
       - name: Install Flet
-        run: pip install flet
+        run: |
+          pip install flet
+          flet --version
 
       - name: Build APK
         run: |
-          flet build apk --verbose
+          flet build apk --project "Sayac" --org "com.tubasercan" --verbose
+
+      - name: List build output
+        run: |
+          ls -la build/apk/ || echo "APK klasörü bulunamadı"
+          find . -name "*.apk" -type f 2>/dev/null || echo "APK dosyası bulunamadı"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: android-apk
-          path: build/apk/*.apk
+          path: |
+            build/apk/*.apk
+            **/*.apk
           retention-days: 30
-
-      - name: Create Release
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: softprops/action-gh-release@v1
-        with:
-          tag_name: v${{ github.run_number }}
-          name: Release v${{ github.run_number }}
-          files: build/apk/*.apk
-          generate_release_notes: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          if-no-files-found: warn

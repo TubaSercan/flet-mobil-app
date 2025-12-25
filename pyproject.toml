@@ -1,0 +1,21 @@
+[project]
+name = "flet-mobil-app"
+version = "1.0.0"
+description = "İlk Mobil Uygulamam - Sayaç"
+authors = [
+    {name = "TubaSercan"}
+]
+requires-python = ">=3.8"
+dependencies = [
+    "flet>=0.21.0"
+]
+
+[tool.flet]
+app.name = "Sayac"
+app.version = "1.0.0"
+app.description = "İlk Mobil Uygulamam"
+app.source = "main.py"
+
+[tool.flet.android]
+package_name = "com.tubasercan.sayac"
+adaptive_icon_background = "#1a1a2e"
